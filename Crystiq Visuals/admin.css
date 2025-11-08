@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0a0018, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* LOGIN */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+.login-box h1 {
+  font-size: 2em;
+  color: cyan;
+  margin-bottom: 20px;
+}
+.login-box span { color: violet; }
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: none;
+}
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(45deg, #9400d3, #00ffff);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* DASHBOARD */
+.hidden { display: none; }
+.dashboard { display: flex; height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30px;
+}
+.sidebar h2 { color: #00ffff; margin-bottom: 20px; }
+.sidebar ul { list-style: none; width: 100%; }
+.sidebar ul li {
+  text-align: center;
+  padding: 12px 0;
+  cursor: pointer;
+  color: #bbb;
+  transition: 0.3s;
+}
+.sidebar ul li:hover, .sidebar ul li.active {
+  color: #fff;
+  background: linear-gradient(90deg, #9400d3, #00ffff);
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.section { display: none; }
+.section.active { display: block; }
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.section-header h2 { color: #00ffff; }
+.section-header button {
+  background: linear-gradient(45deg, #9400d3, #00ffff);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* DESIGN GRID */
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.design-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  transition: 0.3s;
+  backdrop-filter: blur(10px);
+}
+.design-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #00ffff55;
+}
+.design-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.design-card h4 { margin: 10px 0; color: #fff; }
+.design-card p { color: #ccc; font-size: 0.9em; }
+.design-card button {
+  border: none;
+  margin: 5px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.design-card .edit { background: #00ffff; color: #000; }
+.design-card .delete { background: #ff0044; color: #fff; }
+
+/* CATEGORIES */
+#categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.category-item {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.category-item button {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #fff;
+}
+.category-item .edit { background: #00ffff; color: #000; }
+.category-item .delete { background: #ff0044; }
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+}
+.modal-content input, .modal-content textarea, .modal-content select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+.modal-content button {
+  width: 48%;
+  margin: 5px 1%;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cancel-btn { background: #666; color: #fff; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .dashboard{flex-direction:column;}
+  .sidebar{width:100%;flex-direction:row;justify-content:center;}
+  .sidebar ul{display:flex;gap:10px;}
+}

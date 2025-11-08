@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRYSTIQ VISUALS GFX ADMIN</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginPage" class="login-page">
+    <div class="login-box">
+      <h1>CRYSTIQ VISUALS <span>ADMIN</span></h1>
+      <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <h2>Admin Panel</h2>
+      <ul>
+        <li onclick="showSection('designs')" class="active">Designs</li>
+        <li onclick="showSection('categories')">Categories</li>
+        <li onclick="logout()">Logout</li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- Designs Section -->
+      <section id="designs" class="section active">
+        <div class="section-header">
+          <h2>Manage Designs</h2>
+          <button onclick="openDesignModal()">+ Add Design</button>
+        </div>
+        <div id="designGrid" class="design-grid"></div>
+      </section>
+
+      <!-- Categories Section -->
+      <section id="categories" class="section">
+        <div class="section-header">
+          <h2>Manage Categories</h2>
+          <button onclick="openCategoryModal()">+ Add Category</button>
+        </div>
+        <div id="categoryList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Design Modal -->
+  <div id="designModal" class="modal">
+    <div class="modal-content">
+      <h3 id="designModalTitle">Add Design</h3>
+      <input type="text" id="designTitle" placeholder="Design Title">
+      <textarea id="designDesc" placeholder="Description"></textarea>
+      <select id="designCategory"></select>
+      <input type="text" id="designImageURL" placeholder="Image URL (optional)">
+      <input type="file" id="designFile">
+      <button id="saveDesignBtn" onclick="saveDesign()">Save</button>
+      <button onclick="closeModal('designModal')" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="categoryModal" class="modal">
+    <div class="modal-content">
+      <h3 id="categoryModalTitle">Add Category</h3>
+      <input type="text" id="categoryName" placeholder="Category Name">
+      <button id="saveCategoryBtn" onclick="saveCategory()">Save</button>
+      <button onclick="closeModal('categoryModal')" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
